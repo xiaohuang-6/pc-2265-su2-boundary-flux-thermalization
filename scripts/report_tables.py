@@ -42,13 +42,14 @@ def main() -> None:
     print("\n=== T4 SPECTRAL / ETH / BOUNDARY TV (++, g^2=1.0) ===")
     for r in t34["spectral_table"]:
         if r["sector"] == "++" and abs(r["g2"] - 1.0) < 1e-12:
-            print(f"| {r['Lx']}×{r['Ly']} | {r['J']} | {r['N_plaq']} | {r['dim_total']} | {r['erg_dim']} | {r['mean_r_blocks_ge40']:.4f} | {r['eth_block_dim']} | {r['eth_diag_casimir_std']:.4f} | {r['eth_gaussian_ratio']:.4f} | {r['beta0_p_nonerg']:.4f} | {r['e50_p_nonerg']:.4f} | {r['e50_TV_gfull_gerg_match_E']:.4f} | {r['e50_TV_mc_gerg']:.4f} | {r['e50_sharp_haar']:.4f} | {r['e50_pcr_haar']:.4f} |")
+            ratio_ps = r["e50_pcr_haar"] / r["e50_sharp_haar"]
+            print(f"| {r['Lx']}×{r['Ly']} | {r['J']} | {r['N_plaq']} | {r['dim_total']} | {r['erg_dim']} | mc={r['e50_mc_dim']} | {r['mean_r_blocks_ge40']:.4f} | {r['eth_block_dim']} | {r['eth_diag_casimir_std']:.4f} | {r['eth_gaussian_ratio']:.4f} | {r['beta0_p_nonerg']:.4f} | {r['e50_p_nonerg']:.4f} | {r['e50_TV_gfull_gerg_match_E']:.4f} | {r['e50_TV_mc_gerg']:.4f} | {r['e50_TV_mc_gfull']:.4f} | {r['e50_sharp_haar']:.4f} | {r['e50_pcr_haar']:.4f} ({ratio_ps:.2f}x) |")
 
     print("\n=== T4 DIRECT STAR-0 BULK (g^2=1.0) ===")
     for r in t34["spectral_table"]:
         if r["sector"] == "++" and abs(r["g2"] - 1.0) < 1e-12 and "direct_star0_bulk" in r:
             db = r["direct_star0_bulk"]
-            print(f"| {r['Lx']}×{r['Ly']} | {r['J']} | win={db['win_all_dim']}/{db['win_erg_dim']} | diam={db['max_single_outcome_diam_all']:.3f}/{db['max_single_outcome_diam_erg']:.3f} | eig_std={db['mean_active_diag_std_erg']:.4f} | TV(mc,gf)={db['TV_pmc_gfull']:.4f} | TV(mc,ge)={db['TV_pmc_gerg']:.4f} | TV(ge,gf)={db['TV_gerg_gfull']:.4f} | Haar={db['haar_emp_TV_pmc']:.4f}<={db['sharpened_haar_TV_bound']:.4f}<<{db['pcr4343_haar_TV_bound']:.4f} | q_TV_gf={db['mean_quench_TV_gfull']:.4f} |")
+            print(f"| {r['Lx']}×{r['Ly']} | {r['J']} | win={db['win_all_dim']}/{db['win_erg_dim']} | diam={db['max_single_outcome_diam_all']:.3f}/{db['max_single_outcome_diam_erg']:.3f} | eig_std={db['mean_active_diag_std_erg']:.4f} | TV(mc,gf)={db['TV_pmc_gfull']:.4f} | TV(mc,ge)={db['TV_pmc_gerg']:.4f} | TV(ge,gf)={db['TV_gerg_gfull']:.4f} | Haar={db['haar_emp_TV_pmc']:.4f}<={db['sharpened_haar_TV_bound']:.4f}<<{db['pcr4343_haar_TV_bound']:.4f} | q_TV_gf={db['mean_quench_TV_gfull']:.4f} | q_TV_ge={db['mean_quench_TV_gerg']:.4f} | q_TV_mc={db['mean_quench_TV_pmc']:.4f} |")
 
     print("\n=== T4 COUPLING SCAN (3x2 J=1.0, 2x2 J=1.5, 4x3 J=0.5, 3x3 J=0.5) ===")
     for r in t34["spectral_table"]:

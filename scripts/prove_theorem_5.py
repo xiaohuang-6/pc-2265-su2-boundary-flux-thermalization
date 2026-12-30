@@ -55,11 +55,15 @@ def verify_sharpened_haar_bound() -> dict:
     B = sp.Symbol("B", positive=True)
     assert sp.simplify(B * (1 - 1 / B) - (B - 1)) == 0
 
-    # Also prove the operator identity connecting Var_I(X_b) to eigenstate-to-eigenstate ETH fluctuations!
-    # If X_b is diagonal in the eigenbasis with eigenvalues x_{b,alpha} = <alpha|Pi_b|alpha> (non-degenerate case),
-    # then Var_I(X_b) = (1/d) sum_alpha (x_{b,alpha} - mu_b)^2 = sigma_diag(Pi_b)^2!
-    # Hence under strong/weak ETH with sigma_diag^2 = O(e^{-S(E)}) = O(1/d),
-    # the sharpened bound scales as O(1/d) (EXPONENTIALLY tighter than PCR-4343's O(1/sqrt(d))!).
+    # Smooth-drift variance decomposition in the eigenbasis (non-degenerate case):
+    # Write x_{b,alpha} = xbar_b(E_alpha) + dx_{b,alpha}, where xbar_b(E) = f_b(E/V).
+    # Then Var_I(X_b) = Var_I(xbar_b) + Var_I(dx_b) + 2 Cov_I(xbar_b, dx_b), with leading
+    # linear drift Var_I(xbar_b) = [f_b'(e_0)]^2 * (sigma_{E,I} / V)^2 + higher-order terms.
+    # Consequently, at FIXED energy-density width Delta e = Theta(1), sigma_{E,I}/V = Theta(1)
+    # and Var_I(X_b) = Theta(1) whenever f_b'(e_0) != 0 — the bound stays O(d^{-1/2}) (smaller
+    # finite-size prefactor only), NOT O(1/d). Reaching O(1/d) requires BOTH ETH fluctuation
+    # decay Var_I(dx_b) = O(1/d) AND a shell width shrinking fast enough that sigma_{E,I}/V = O(d^{-1/2})
+    # (plus non-degeneracy, or intra-eigenspace variance O(1/d)).
 
     # Exact numerical check with deterministic RNG (seed 2265) for d=8, |B|=4:
     rng = np.random.default_rng(2265)
@@ -250,6 +254,105 @@ def verify_su2_strong_coupling_gap() -> dict:
     return {"dE_up": str(de_up), "dE_down": str(de_dn), "cutoff_gaps": rows}
 
 
+def verify_smooth_drift_scaling() -> dict:
+    """Exact SymPy verification of the shell-variance decomposition into smooth energy drift
+    and eigenstate fluctuations, contrasting fixed energy-density width vs shrinking width.
+
+    For x_{b,alpha} = xbar_b(E_alpha) + dx_{b,alpha} on a non-degenerate shell I with mean E_0:
+      Var_I(x) = Var_I(xbar) + Var_I(dx) + 2*Cov_I(xbar, dx).
+    Expanding xbar_b(E) = f_b(e_0) + (f_b'(e_0)/V)*(E - E_0) gives leading smooth-drift variance
+      Var_I(xbar) = (f_b'(e_0))^2 * (sigma_{E,I}/V)^2.
+    For a spectrum with density of states rho(E) ~ exp(S(E)) and shell width Delta E = V * exp(-alpha * S),
+      d ~ V * exp((1 - alpha) * S),  (sigma_{E,I}/V)^2 ~ exp(-2 * alpha * S).
+    Thus (sigma_{E,I}/V)^2 = O(1/d) requires 2*alpha >= 1 - alpha <=> alpha >= 1/3 (with alpha < 1 for d >> 1),
+    whereas at fixed energy-density width (alpha = 0), Var_I(X_b) = Theta(1) and the bound remains O(d^{-1/2}).
+    """
+    # 1. Exact SymPy decomposition on a general finite shell of size 3 (and abstract expectations)
+    a1, a2, a3, d1, d2, d3 = sp.symbols("a1 a2 a3 d1 d2 d3", real=True)
+    x = [a1 + d1, a2 + d2, a3 + d3]
+    a_v = [a1, a2, a3]
+    d_v = [d1, d2, d3]
+    ma = sum(a_v) / 3
+    md = sum(d_v) / 3
+    mx = sum(x) / 3
+    var_x = sum((v - mx) ** 2 for v in x) / 3
+    var_a = sum((v - ma) ** 2 for v in a_v) / 3
+    var_d = sum((v - md) ** 2 for v in d_v) / 3
+    cov_ad = sum((a_v[i] - ma) * (d_v[i] - md) for i in range(3)) / 3
+    assert sp.simplify(var_x - (var_a + var_d + 2 * cov_ad)) == 0
+
+    # 2. Exact SymPy linear-drift substitution xbar_i = f0 + (fp / V) * (E_i - E0)
+    fp, V, E1, E2, E3 = sp.symbols("fp V E1 E2 E3", real=True)
+    E0 = (E1 + E2 + E3) / 3
+    sigE2 = ((E1 - E0) ** 2 + (E2 - E0) ** 2 + (E3 - E0) ** 2) / 3
+    f0 = sp.Symbol("f0", real=True)
+    xb = [f0 + (fp / V) * (Ei - E0) for Ei in (E1, E2, E3)]
+    mxb = sum(xb) / 3
+    var_xb = sum((v - mxb) ** 2 for v in xb) / 3
+    assert sp.simplify(var_xb - fp ** 2 * sigE2 / V ** 2) == 0
+
+    # 3. Exact exponent condition: 2*alpha >= 1 - alpha -> alpha >= 1/3
+    alpha = sp.Symbol("alpha", real=True)
+    crit = sp.solve(2 * alpha - (1 - alpha), alpha)[0]
+    assert crit == sp.Rational(1, 3)
+
+    # 4. Concrete numerical illustration: f'(e_0) = 0.5, s(e_0) = 0.5, Delta e = 0.08 (uniform box: sig = hw/sqrt(3))
+    fp_val = 0.5
+    s_dens = 0.5
+    fixed_hw_e = 0.04  # mimics Theorem 4's 0.04*(Emax-Emin) fixed energy-density fraction
+    fixed_rows = []
+    shrink_rows = []
+    for V_val in (12, 24, 36):
+        S = s_dens * V_val
+        # Fixed Delta e = 0.08 (half-width 0.04)
+        sig_e_fix = fixed_hw_e / math.sqrt(3.0)
+        d_fix = V_val * math.exp(S)
+        drift_var_fix = (fp_val * sig_e_fix) ** 2
+        eth_var = math.exp(-S)
+        tot_var_fix = drift_var_fix + eth_var
+        fixed_rows.append({
+            "V": V_val,
+            "S": S,
+            "d_proxy": d_fix,
+            "sigma_E_over_V": sig_e_fix,
+            "drift_var": drift_var_fix,
+            "eth_var": eth_var,
+            "bound_term": 0.5 * math.sqrt(tot_var_fix / (d_fix + 1.0)),
+            "bound_times_sqrt_d": 0.5 * math.sqrt(tot_var_fix * d_fix / (d_fix + 1.0)),
+        })
+        # Shrinking width Delta E = V * exp(-S/2) (alpha = 1/2 >= 1/3)
+        sig_e_shr = math.exp(-0.5 * S) / math.sqrt(3.0)
+        d_shr = V_val * math.exp(0.5 * S)
+        drift_var_shr = (fp_val * sig_e_shr) ** 2
+        tot_var_shr = drift_var_shr + eth_var
+        shrink_rows.append({
+            "V": V_val,
+            "S": S,
+            "d_proxy": d_shr,
+            "sigma_E_over_V": sig_e_shr,
+            "drift_var": drift_var_shr,
+            "eth_var": eth_var,
+            "bound_term": 0.5 * math.sqrt(tot_var_shr / (d_shr + 1.0)),
+            "bound_times_d": 0.5 * math.sqrt(tot_var_shr * d_shr * d_shr / (d_shr + 1.0)),
+        })
+    # Verify fixed Delta e stays Theta(1) in bound_times_sqrt_d (drift dominates ETH by orders of magnitude)
+    assert abs(fixed_rows[-1]["drift_var"] - fixed_rows[0]["drift_var"]) < 1e-15
+    assert fixed_rows[-1]["drift_var"] > 1e3 * fixed_rows[-1]["eth_var"]
+    # Verify shrinking width alpha = 1/2 gives drift_var = O(e^{-S}) << 1/d_shr
+    assert shrink_rows[-1]["drift_var"] * shrink_rows[-1]["d_proxy"] < shrink_rows[0]["drift_var"] * shrink_rows[0]["d_proxy"]
+
+    return {
+        "sympy_drift_decomp_verified": True,
+        "sympy_linear_drift_verified": True,
+        "unconditional_theorem_scope": "finite-size inequality only",
+        "fixed_delta_e_scaling": "O(d^{-1/2})",
+        "shrinking_width_condition": "Var_I(dx_b)=O(1/d) and sigma_{E,I}/V=O(d^{-1/2}) (non-degenerate, or intra-eigenspace var O(1/d))",
+        "dos_exponent_alpha_min": str(crit),
+        "fixed_delta_e_illustration": fixed_rows,
+        "shrinking_alpha_half_illustration": shrink_rows,
+    }
+
+
 def main() -> None:
     out_path = Path(__file__).resolve().parent.parent / "data" / "results_t5.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -257,6 +360,7 @@ def main() -> None:
         "theorem": "T5_sharpened_haar_bound_decomposition_and_rmt_constants",
         "dps": 80,
         "haar_bound": verify_sharpened_haar_bound(),
+        "smooth_drift_scaling": verify_smooth_drift_scaling(),
         "saddle_point_ensemble_equiv": verify_saddle_point_ensemble_equivalence(),
         "rmt_constants": compute_rmt_constants_80dps(),
         "su2_strong_coupling_gaps": verify_su2_strong_coupling_gap(),

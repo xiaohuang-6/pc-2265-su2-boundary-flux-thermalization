@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Adversarial tamper test suite (32 tests) for PC-2265.
+"""Adversarial tamper test suite (39 tests) for PC-2265.
 
 Tests:
 - Refusal of python3 -O and PYTHONOPTIMIZE=1 (literal exit 2)
@@ -93,6 +93,11 @@ def main() -> None:
         assert abs(obj["rmt_constants"]["goe_3x3_surmise_float"] - 0.5358983848622454) < 1e-12
         assert abs(obj["rmt_constants"]["gue_3x3_surmise_float"] - 0.6026577908435841) < 1e-12
         assert obj["saddle_point_ensemble_equiv"]["sympy_leading_1_over_N_exact_match"] is True
+        sd = obj["smooth_drift_scaling"]
+        assert sd["sympy_drift_decomp_verified"] is True
+        assert sd["sympy_linear_drift_verified"] is True
+        assert sd["fixed_delta_e_scaling"] == "O(d^{-1/2})"
+        assert sd["dos_exponent_alpha_min"] == "1/3"
 
     def check_audit(obj):
         assert obj["num_checked_by_calculation"] == len(obj["checked_by_calculation"])
@@ -117,6 +122,7 @@ def main() -> None:
             assert k["num_wall_in_largest_comp"] == 0
         for r in obj["spectral_table"]:
             assert r["e50_TV_gfull_gerg_same_beta"] <= r["e50_p_nonerg"] + 1e-11
+            assert r["e50_TV_mc_gfull"] <= r["e50_TV_mc_gerg"] + r["e50_TV_gfull_gerg_match_E"] + 1e-11
             if "direct_star0_bulk" in r:
                 db = r["direct_star0_bulk"]
                 assert db["TV_pmc_gfull"] <= db["TV_pmc_gerg"] + db["TV_gerg_gfull"] + 1e-12
@@ -246,6 +252,11 @@ def main() -> None:
         a8 = next(c for c in aud["checked_by_calculation"] if c["id"] == "AUD-08")
         assert a8["flagged"] is False  # wrong! must be True!
     expect_fail("audit_AUD08_2x_factor_unflagged", check_audit_flag_consistency, results)
+
+    # 37-39: iter101 regression tampers (smooth-drift fixed-Delta-e scaling & e50 TV(mc,gf) triangle ineq)
+    expect_fail("t5_false_O1d_at_fixed_delta_e", lambda: check_t5(mut(t5, lambda x: x["smooth_drift_scaling"].update({"fixed_delta_e_scaling": "O(1/d)"}))), results)
+    expect_fail("t5_unverified_drift_decomp", lambda: check_t5(mut(t5, lambda x: x["smooth_drift_scaling"].update({"sympy_drift_decomp_verified": False}))), results)
+    expect_fail("t34_violate_e50_mc_gfull_triangle_ineq", lambda: check_t34(mut(t34, lambda x: x["spectral_table"][0].update({"e50_TV_mc_gfull": 0.99, "e50_TV_mc_gerg": 0.01, "e50_TV_gfull_gerg_match_E": 0.01}))), results)
 
     out_path = DATA / "tamper_report.json"
     out_path.write_text(json.dumps({

@@ -1,5 +1,5 @@
 {
-  "total_tests": 36,
+  "total_tests": 39,
   "all_rejected": true,
   "tests": [
     {
@@ -179,6 +179,21 @@
     },
     {
       "test": "audit_AUD08_2x_factor_unflagged",
+      "rejected": true,
+      "reason": ""
+    },
+    {
+      "test": "t5_false_O1d_at_fixed_delta_e",
+      "rejected": true,
+      "reason": ""
+    },
+    {
+      "test": "t5_unverified_drift_decomp",
+      "rejected": true,
+      "reason": ""
+    },
+    {
+      "test": "t34_violate_e50_mc_gfull_triangle_ineq",
       "rejected": true,
       "reason": ""
     }

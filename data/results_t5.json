@@ -21,6 +21,78 @@
       "max_variance_rel_err_vs_exact_formula": 0.01441221654951691
     }
   },
+  "smooth_drift_scaling": {
+    "sympy_drift_decomp_verified": true,
+    "sympy_linear_drift_verified": true,
+    "unconditional_theorem_scope": "finite-size inequality only",
+    "fixed_delta_e_scaling": "O(d^{-1/2})",
+    "shrinking_width_condition": "Var_I(dx_b)=O(1/d) and sigma_{E,I}/V=O(d^{-1/2}) (non-degenerate, or intra-eigenspace var O(1/d))",
+    "dos_exponent_alpha_min": "1/3",
+    "fixed_delta_e_illustration": [
+      {
+        "V": 12,
+        "S": 6.0,
+        "d_proxy": 4841.145521912821,
+        "sigma_E_over_V": 0.023094010767585032,
+        "drift_var": 0.00013333333333333334,
+        "eth_var": 0.0024787521766663585,
+        "bound_term": 0.00036723560460079124,
+        "bound_times_sqrt_d": 0.02555164408625473
+      },
+      {
+        "V": 24,
+        "S": 12.0,
+        "d_proxy": 3906114.994056094,
+        "sigma_E_over_V": 0.023094010767585032,
+        "drift_var": 0.00013333333333333334,
+        "eth_var": 6.14421235332821e-06,
+        "bound_term": 2.9877866665559727e-06,
+        "bound_times_sqrt_d": 0.005905029847070734
+      },
+      {
+        "V": 36,
+        "S": 18.0,
+        "d_proxy": 2363758888.943898,
+        "sigma_E_over_V": 0.023094010767585032,
+        "drift_var": 0.00013333333333333334,
+        "eth_var": 1.522997974471263e-08,
+        "bound_term": 1.1875792129678269e-07,
+        "bound_times_sqrt_d": 0.005773832419993333
+      }
+    ],
+    "shrinking_alpha_half_illustration": [
+      {
+        "V": 12,
+        "S": 6.0,
+        "d_proxy": 241.02644307825202,
+        "sigma_E_over_V": 0.028744577324348552,
+        "drift_var": 0.00020656268138886323,
+        "eth_var": 0.0024787521766663585,
+        "bound_term": 0.001665467654729405,
+        "bound_times_d": 0.40142174488130683
+      },
+      {
+        "V": 24,
+        "S": 12.0,
+        "d_proxy": 9682.291043825642,
+        "sigma_E_over_V": 0.0014311082364526929,
+        "drift_var": 5.120176961106842e-07,
+        "eth_var": 6.14421235332821e-06,
+        "bound_term": 1.3109093871888338e-05,
+        "bound_times_d": 0.1269260621884541
+      },
+      {
+        "V": 36,
+        "S": 18.0,
+        "d_proxy": 291711.0213927138,
+        "sigma_E_over_V": 7.125068361008343e-05,
+        "drift_var": 1.2691649787260528e-09,
+        "eth_var": 1.522997974471263e-08,
+        "bound_term": 1.189114177157294e-07,
+        "bound_times_d": 0.03468777111711106
+      }
+    ]
+  },
   "saddle_point_ensemble_equiv": {
     "sympy_leading_1_over_N_exact_match": true,
     "leading_coeff_expr": "e*(e - 1)",
