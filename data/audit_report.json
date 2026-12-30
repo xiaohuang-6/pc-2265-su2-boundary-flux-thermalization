@@ -1,0 +1,209 @@
+{
+  "problem": "PC-2265",
+  "num_checked_by_calculation": 11,
+  "num_flagged": 3,
+  "num_manual_reading_only": 8,
+  "checked_by_calculation": [
+    {
+      "id": "AUD-01",
+      "status": "checked_by_calculation",
+      "source": "PCR-4343 (Qian & Yu, issue #4343, proof.md Sec. 5)",
+      "printed_claim": "4x4 torus at J=1 fully frozen alternating-wall state has sum of link Casimirs = 56",
+      "computed_value": 56.0,
+      "reference_value": 56.0,
+      "error": 0.0,
+      "error_metric": "rel_err",
+      "tolerance": 1e-12,
+      "flagged": false,
+      "note": "Exact integer sum over 16 horizontal (j=1) and 16 vertical (8 at j=1, 4 at j=1, 4 at j=0) links: 28 * 1*(1+1) = 56."
+    },
+    {
+      "id": "AUD-02",
+      "status": "checked_by_calculation",
+      "source": "PCR-4343 (Qian & Yu, issue #4343, verify.py)",
+      "printed_claim": "Closed transition-column routing count with both vertical seeds at J=1, H=4 matches parity formula 2*ceil((J+1)^H/2)",
+      "computed_value": 82.0,
+      "reference_value": 82.0,
+      "error": 0.0,
+      "error_metric": "rel_err",
+      "tolerance": 1e-12,
+      "flagged": false,
+      "note": "Exact exhaustive enumeration over all (J+1)^H = 81 boundary tuples x 2 seeds matches 82."
+    },
+    {
+      "id": "AUD-03",
+      "status": "checked_by_calculation",
+      "source": "arXiv:2308.16202v3 (Ebner et al., PRD 109, 014504, p. 4)",
+      "printed_claim": "k=1 momentum sector of N=19 periodic SU(2) j_max=1/2 plaquette chain has (2^19 - 2)/19 = 27,594 states",
+      "computed_value": 27594.0,
+      "reference_value": 27594.0,
+      "error": 0.0,
+      "error_metric": "rel_err",
+      "tolerance": 1e-12,
+      "flagged": false,
+      "note": "Exact prime-N necklace count: (524288 - 2)/19 = 27594.0."
+    },
+    {
+      "id": "AUD-04",
+      "status": "checked_by_calculation",
+      "source": "arXiv:2308.16202v3 Eq. (8) & arXiv:2611.26695v2 p. 6",
+      "printed_claim": "GOE gap-ratio Wigner surmise P(r)=(27/4)(r+r^2)/(1+r+r^2)^(5/2) cited alongside <r>_GOE = 0.5307",
+      "computed_value": 0.5358983848622454,
+      "reference_value": 0.5307,
+      "error": 0.009795336088647903,
+      "error_metric": "rel_err",
+      "tolerance": 0.005,
+      "flagged": true,
+      "note": "FLAGGED (>0.5% relative difference): exact 3x3 surmise mean is 4 - 2*sqrt(3) = 0.535898, which exceeds the large-N numerical GOE limit 0.5307 by +0.005198 (+0.98%)."
+    },
+    {
+      "id": "AUD-05",
+      "status": "checked_by_calculation",
+      "source": "arXiv:2611.26695v2 (Vaia et al., 30 Nov 2026, p. 6 fn. 3)",
+      "printed_claim": "Gauge-fixed D3 ladder Hilbert-space dimension is dim(H) = 7776 (N=5 rungs) and 46656 (N=6 rungs)",
+      "computed_value": 54432.0,
+      "reference_value": 54432.0,
+      "error": 0.0,
+      "error_metric": "rel_err",
+      "tolerance": 1e-12,
+      "flagged": false,
+      "note": "Since |D_3| = 6, gauge-fixed rung space has exact dimensions 6^5 = 7776 and 6^6 = 46656."
+    },
+    {
+      "id": "AUD-06",
+      "status": "checked_by_calculation",
+      "source": "arXiv:2611.26695v2 (Vaia et al., p. 6 fn. 3 vs p. 4)",
+      "printed_claim": "Un-gauge-fixed 5-rung D3 ladder dimension stated as ~1.3e10 (6^13), while p. 4 defines 3N = 15 links including 2 left-boundary dangling links",
+      "computed_value": 13060694016.0,
+      "reference_value": 13000000000.0,
+      "error": 0.004668770461538461,
+      "error_metric": "rel_err",
+      "tolerance": 0.01,
+      "flagged": false,
+      "note": "6^13 = 13060694016 matches ~1.3e10 (0.47% diff, 5 rungs + 8 internal legs); including the 2 dangling links gives 6^15 = 470184984576 (36x larger)."
+    },
+    {
+      "id": "AUD-07",
+      "status": "checked_by_calculation",
+      "source": "arXiv:2611.26695v2 Eq. (14) & fn. 2",
+      "printed_claim": "Deformation matrix C = (e^{-i pi/4}/sqrt(2))(I + (i eps/sqrt(3))(sigma_x+sigma_y-sigma_z)) is unitary at eps=+/-1 (norm 1) and non-unitary at eps=0 (norm 1/2)",
+      "computed_value": 0.5,
+      "reference_value": 1.0,
+      "error": 0.5,
+      "error_metric": "rel_err",
+      "tolerance": 0.05,
+      "flagged": true,
+      "note": "FLAGGED (by design, noted in fn. 2): C^dag C = ((1+eps^2)/2)*I gives 1.0 at eps=+/-1 and 0.5 at eps=0, which rescales the magnetic coupling by (1+eps^2)/2 unless normalized."
+    },
+    {
+      "id": "AUD-08",
+      "status": "checked_by_calculation",
+      "source": "arXiv:2308.16202v3 Eq. (2), arXiv:2603.23948v4 Eq. (1), arXiv:2502.03533v2 Eq. (1)",
+      "printed_claim": "Magnetic prefactor of SU(2) KS Hamiltonian in -c/(a^2 g^2) Box units across recent papers",
+      "computed_value": 1.0,
+      "reference_value": 2.0,
+      "error": 0.5,
+      "error_metric": "rel_err",
+      "tolerance": 0.05,
+      "flagged": true,
+      "note": "FLAGGED (convention factor of 2): Ebner et al. (-2/g^2 Box) and Chen et al. (-1/g^2 (Box+Box^dag) = -2/g^2 Box) agree identically, while Ciavarella et al. write -1/(2g^2)(Box+Box^dag) = -1/g^2 Box (factor of 2 smaller magnetic term at same numerical g)."
+    },
+    {
+      "id": "AUD-09",
+      "status": "checked_by_calculation",
+      "source": "arXiv:2308.16202v3 Eq. (4)-(5) vs arXiv:2603.23948v4 Eq. (3) (PNG visually inspected)",
+      "printed_claim": "Plaquette-chain j_max=1/2 X_i matrix elements match identically across all 4 neighbor spin states (-2, +1, +1, -1/2) in units 1/(a^2 g^2)",
+      "computed_value": 4.440892098500626e-16,
+      "reference_value": 0.0,
+      "error": 4.440892098500626e-16,
+      "error_metric": "abs_err",
+      "tolerance": 1e-12,
+      "flagged": false,
+      "note": "Visual inspection of 2308.16202_p4.png confirmed hx = 1/(a^2 g^2) and (i*sqrt(0.5))^(Z_{i-1}+Z_{i+1}); matches Chen et al. Eq. (3) with zero discrepancy."
+    },
+    {
+      "id": "AUD-10",
+      "status": "checked_by_calculation",
+      "source": "arXiv:2611.26695v2 Fig. 7 & Atas et al. (2013)",
+      "printed_claim": "Poisson mean minimal gap ratio <r>_Poisson = 2*ln(2) - 1 vs plotted dashed reference ~0.386",
+      "computed_value": 0.38629436111989063,
+      "reference_value": 0.3863,
+      "error": 1.4597152755238843e-05,
+      "error_metric": "rel_err",
+      "tolerance": 0.001,
+      "flagged": false,
+      "note": "Exact 80-dps value 0.3862943611198906 matches plotted reference line within 0.0001."
+    },
+    {
+      "id": "AUD-11",
+      "status": "checked_by_calculation",
+      "source": "arXiv:2308.16202v3 Eq. (5) & arXiv:2603.23948v4 Eq. (3)",
+      "printed_claim": "Plaquette-chain Ising mapping J=-3g^2/16, h_z=-2J reproduces exact SU(2) Casimir energy changes {3/2, 3/4, 0}*g^2",
+      "computed_value": 0.0,
+      "reference_value": 0.0,
+      "error": 0.0,
+      "error_metric": "abs_err",
+      "tolerance": 1e-12,
+      "flagged": false,
+      "note": "Exact rational verification across all three neighbor configurations (4, 2, and 0 net excited j=1/2 links)."
+    }
+  ],
+  "manual_reading_only": [
+    {
+      "id": "MAN-01",
+      "status": "manual_reading_only",
+      "source": "https://arxiv.org/abs/2306.00054",
+      "title": "Noncommuting conserved charges in quantum thermodynamics and beyond (Majidy et al., Nat. Rev. Phys. 5, 689-698, 2023)",
+      "note": "Card source 1 (v2 PDF, 7 Sep 2023; p. 6 PNG inspected). Surveys non-Abelian ETH Eq. (9)-(12), O(N^{-1}) vs O(N^{-1/2}) scaling, and Sec. IV link to gauge theories."
+    },
+    {
+      "id": "MAN-02",
+      "status": "manual_reading_only",
+      "source": "https://arxiv.org/abs/2611.26695",
+      "title": "Thermalization and quantum chaos in a pure gauge discrete non-Abelian lattice gauge theory (Vaia et al., v2 30 Nov 2026)",
+      "note": "Card source 2 (v2 PDF; p. 1, 6, 10 PNGs inspected). Studies discrete D_3 gauge ladder (no continuous SU(2) cutoff walls) and reports GOE spectra and entanglement-spectrum GUE crossover."
+    },
+    {
+      "id": "MAN-03",
+      "status": "manual_reading_only",
+      "source": "https://arxiv.org/abs/2502.03533",
+      "title": "Generic Hilbert Space Fragmentation in Kogut-Susskind Lattice Gauge Theories (Ciavarella, Bauer & Halimeh, v2 20 Oct 2025)",
+      "note": "v2 PDF (p. 2 PNG inspected). Strong-coupling Schrieffer-Wolff mechanism for approximate HSF in U(1) and 1+1D SU(2) LGTs; distinct from exact hard-cutoff corner walls."
+    },
+    {
+      "id": "MAN-04",
+      "status": "manual_reading_only",
+      "source": "https://arxiv.org/abs/2305.05950",
+      "title": "String-net formulation of Hamiltonian lattice Yang-Mills theories and quantum many-body scars in a nonabelian gauge theory (Hayata & Hidaka, JHEP 2023, 126)",
+      "note": "v2 PDF downloaded and text extracted; string-net formulation and scar states under truncation."
+    },
+    {
+      "id": "MAN-05",
+      "status": "manual_reading_only",
+      "source": "https://arxiv.org/abs/2303.14264",
+      "title": "SU(2) Gauge Theory in 2+1 Dimensions on a Plaquette Chain Obeys the Eigenstate Thermalization Hypothesis (Yao, PRD 108, L031504, 2023)",
+      "note": "v3 PDF (18 Aug 2023). Quasi-1D plaquette chain truncated at j_max=1/2; does not analyze 2D square-torus boundary flux or j_max >= 1 walls."
+    },
+    {
+      "id": "MAN-06",
+      "status": "manual_reading_only",
+      "source": "https://arxiv.org/abs/2308.16202",
+      "title": "Eigenstate Thermalization in 2+1 dimensional SU(2) Lattice Gauge Theory (Ebner et al., PRD 109, 014504, 2024)",
+      "note": "v3 PDF (28 Aug 2024; p. 2, 4 PNGs inspected). Reports <r>=0.5340 (chain) and <r>=0.5284 (5x4 honeycomb, j_max=1/2, dim 26,163); does not test 2D square torus j_max >= 1 or boundary-flux Casimir TV."
+    },
+    {
+      "id": "MAN-07",
+      "status": "manual_reading_only",
+      "source": "https://arxiv.org/abs/2603.23948",
+      "title": "Local Thermalization of SU(2) Lattice Gauge Fields on Quantum Computers (Chen et al., v4 6 Sep 2026)",
+      "note": "v4 PDF (p. 2 PNG inspected). IBM hardware dynamics on j_max=1/2 plaquette chains up to 151 plaquettes; entanglement spectrum and anti-flatness."
+    },
+    {
+      "id": "MAN-08",
+      "status": "manual_reading_only",
+      "source": "https://github.com/OpenRSI-Foundation/physics-commons/issues/4343",
+      "title": "PCR-4343: Exact boundary-flux memory from saturated columns and a bulk energy-shell embedding (Qian & Yu, accepted 2026-12-22)",
+      "note": "Prior accepted grade-B result on PC-2265. Proves worst-case TV=1 memory from hard-cutoff saturated columns; leaves generic/chaotic-block thermalization and wall measure open."
+    }
+  ]
+}

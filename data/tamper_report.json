@@ -1,0 +1,186 @@
+{
+  "total_tests": 36,
+  "all_rejected": true,
+  "tests": [
+    {
+      "test": "refuse_-O_prove_theorem_1.py",
+      "rejected": true,
+      "rc": 2
+    },
+    {
+      "test": "refuse_-O_prove_theorem_2.py",
+      "rejected": true,
+      "rc": 2
+    },
+    {
+      "test": "refuse_-O_prove_theorem_3_4.py",
+      "rejected": true,
+      "rc": 2
+    },
+    {
+      "test": "refuse_-O_prove_theorem_5.py",
+      "rejected": true,
+      "rc": 2
+    },
+    {
+      "test": "refuse_-O_audit_literature.py",
+      "rejected": true,
+      "rc": 2
+    },
+    {
+      "test": "refuse_PYTHONOPTIMIZE1_prove_theorem_1.py",
+      "rejected": true,
+      "rc": 2
+    },
+    {
+      "test": "refuse_PYTHONOPTIMIZE1_tamper_tests.py",
+      "rejected": true,
+      "rc": 2
+    },
+    {
+      "test": "t1_wrong_intertwiner_factor",
+      "rejected": true,
+      "reason": ""
+    },
+    {
+      "test": "t1_violate_1wall_bound",
+      "rejected": true,
+      "reason": ""
+    },
+    {
+      "test": "t1_violate_2wall_bound",
+      "rejected": true,
+      "reason": ""
+    },
+    {
+      "test": "t1_false_gibbs_identity",
+      "rejected": true,
+      "reason": ""
+    },
+    {
+      "test": "t1_wrong_delta_sigma_floor",
+      "rejected": true,
+      "reason": ""
+    },
+    {
+      "test": "t2_missing_corner_check",
+      "rejected": true,
+      "reason": ""
+    },
+    {
+      "test": "t2_missing_racah_tuple",
+      "rejected": true,
+      "reason": ""
+    },
+    {
+      "test": "t2_bad_marginal_norm",
+      "rejected": true,
+      "reason": ""
+    },
+    {
+      "test": "t2_zero_TV_PW2",
+      "rejected": true,
+      "reason": ""
+    },
+    {
+      "test": "t5_emp_exceeds_sharp_haar",
+      "rejected": true,
+      "reason": ""
+    },
+    {
+      "test": "t5_sharp_worse_than_pcr",
+      "rejected": true,
+      "reason": ""
+    },
+    {
+      "test": "t5_wrong_poisson_r",
+      "rejected": true,
+      "reason": ""
+    },
+    {
+      "test": "t5_wrong_goe_surmise",
+      "rejected": true,
+      "reason": ""
+    },
+    {
+      "test": "t5_wrong_gue_surmise",
+      "rejected": true,
+      "reason": ""
+    },
+    {
+      "test": "audit_wrong_flagged_count",
+      "rejected": true,
+      "reason": ""
+    },
+    {
+      "test": "audit_flip_dynamic_flag",
+      "rejected": true,
+      "reason": ""
+    },
+    {
+      "test": "audit_inject_hardcoded_verified",
+      "rejected": true,
+      "reason": ""
+    },
+    {
+      "test": "audit_wrong_calc_count",
+      "rejected": true,
+      "reason": ""
+    },
+    {
+      "test": "t34_py_cpp_mismatch",
+      "rejected": true,
+      "reason": ""
+    },
+    {
+      "test": "t34_bad_plaq_asym",
+      "rejected": true,
+      "reason": ""
+    },
+    {
+      "test": "t34_wall_in_largest_comp",
+      "rejected": true,
+      "reason": ""
+    },
+    {
+      "test": "t34_violate_gibbs_bound",
+      "rejected": true,
+      "reason": ""
+    },
+    {
+      "test": "t34_violate_triangle_ineq",
+      "rejected": true,
+      "reason": ""
+    },
+    {
+      "test": "manifest_byte_flip",
+      "rejected": true,
+      "reason": "hash mismatch a.txt"
+    },
+    {
+      "test": "manifest_missing_file",
+      "rejected": true,
+      "reason": "missing file a.txt"
+    },
+    {
+      "test": "manifest_deleted",
+      "rejected": true,
+      "reason": "missing manifest.json"
+    },
+    {
+      "test": "physics_wrong_px_singlet_swap_phase",
+      "rejected": true,
+      "reason": "j values must be integer or half integer and fulfill the triangle relation"
+    },
+    {
+      "test": "physics_wall_corner_j1_k2_nonzero",
+      "rejected": true,
+      "reason": "Wall corner vanished (expected 0!)"
+    },
+    {
+      "test": "audit_AUD08_2x_factor_unflagged",
+      "rejected": true,
+      "reason": ""
+    }
+  ]
+}
